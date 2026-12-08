@@ -501,6 +501,8 @@ end
 -- ====================================================
 function pluginNs.ShowProfessions()
     pluginNs.isViewActive = true   -- avant ClearContent pour protéger les popups
+    core.currentView       = pluginNs.ShowProfessions
+    core.currentViewIsBank = false
     pluginNs._refreshing  = true   -- indique au hook ClearContent qu'on se rafraîchit
     core.ClearContent()
     pluginNs._refreshing  = false  -- rafraîchissement terminé

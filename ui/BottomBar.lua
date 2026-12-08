@@ -1,79 +1,60 @@
 local addonName, ns = ...
 
 -- ====================================================
--- UI/BOTTOMBAR — Barre du bas : Or Total / Temps / Personnages
+-- UI/BOTTOMBAR — Barre du bas : conteneur + registre d'items
+-- Rôle UNIQUE : afficher les items enregistrés par les
+-- dépendances, répartis à largeur égale.
+--
+-- ns.RegisterBottomItem({
+--     priority = 10,                          -- ordre gauche → droite
+--     text     = function() return "…" end,   -- libellé (codes couleur OK)
+--     tooltip  = function(anchor) … end,      -- optionnel
+-- })
 -- ====================================================
 
--- ── 1. Constantes ─────────────────────────────────────────────────
-local BTN_H   = 32
+local BTN_H = 32
 
--- ── 2. Collecte de données ────────────────────────────────────────
+local items = {}  -- { priority=, btn=, text= }
 
--- Or total (cuivres) de tous les personnages.
-local function CountCharGold()
-    if not ns.DP_IsReady() then return 0 end
-    local total = 0
-    ns.DP_IterateChars(function(_, _, charData)
-        total = total + (charData.gold or 0)
-    end)
-    return total
+local function LayoutBtns()
+    local n = #items
+    if n == 0 or not ns.mainFrame then return end
+    local pad  = ns.LAYOUT.pad
+    local btnW = math.floor((ns.mainFrame:GetWidth() - pad * (n + 1)) / n)
+    local prev
+    for _, it in ipairs(items) do
+        it.btn:ClearAllPoints()
+        it.btn:SetWidth(btnW)
+        if prev then
+            it.btn:SetPoint("LEFT", prev, "RIGHT", pad, 0)
+        else
+            it.btn:SetPoint("LEFT", ns.bottomBar, "LEFT", pad, 0)
+        end
+        prev = it.btn
+    end
 end
 
-local function CountTotalTime()
-    if not ns.DP_IsReady() then return 0 end
-    local total = 0
-    ns.DP_IterateChars(function(_, _, charData)
-        total = total + (charData.timePlayed or 0)
-    end)
-    return total
-end
+function ns.RegisterBottomItem(def)
+    if type(def) ~= "table" or type(def.text) ~= "function" then return nil end
 
-local function CountTotalChars()
-    if not ns.DP_IsReady() then return 0 end
-    local total = 0
-    ns.DP_IterateChars(function() total = total + 1 end)
-    return total
-end
-
--- ── 3. Factory bouton ─────────────────────────────────────────────
-
-local function MakeBottomBtn()
     local btn = CreateFrame("Button", nil, ns.bottomBar, "BackdropTemplate")
     btn:SetHeight(BTN_H)
     ns.Skin.Button(btn, "bar")
+
+    btn:HookScript("OnEnter", function(self)
+        if def.tooltip then def.tooltip(self) end
+    end)
+    btn:HookScript("OnLeave", function() GameTooltip:Hide() end)
 
     local fs = btn:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     fs:SetPoint("CENTER")
     fs:SetTextColor(unpack(ns.Theme.text))
     btn.fs = fs
 
+    items[#items + 1] = { priority = def.priority or 100, btn = btn, text = def.text }
+    table.sort(items, function(a, b) return a.priority < b.priority end)
+    LayoutBtns()
     return btn
-end
-
--- ── 4. Création des 3 boutons ─────────────────────────────────────
-
-ns.bbGold  = MakeBottomBtn()
-ns.bbTime  = MakeBottomBtn()
-ns.bbChars = MakeBottomBtn()
-
--- ── 5. Positionnement dynamique ───────────────────────────────────
-
-local function LayoutBtns()
-    if not ns.mainFrame or not ns.bottomBar then return end
-    local pad  = ns.LAYOUT.pad
-    local btnW = math.floor((ns.mainFrame:GetWidth() - pad * 4) / 3)
-
-    ns.bbGold:ClearAllPoints()
-    ns.bbGold:SetWidth(btnW)
-    ns.bbGold:SetPoint("LEFT",   ns.bottomBar, "LEFT",   pad, 0)
-
-    ns.bbTime:ClearAllPoints()
-    ns.bbTime:SetWidth(btnW)
-    ns.bbTime:SetPoint("CENTER", ns.bottomBar, "CENTER", 0, 0)
-
-    ns.bbChars:ClearAllPoints()
-    ns.bbChars:SetWidth(btnW)
-    ns.bbChars:SetPoint("RIGHT", ns.bottomBar, "RIGHT", -pad, 0)
 end
 
 ns.mainFrame:HookScript("OnSizeChanged", LayoutBtns)
@@ -85,21 +66,9 @@ _initFrame:SetScript("OnEvent", function(self)
     C_Timer.After(0.1, LayoutBtns)
 end)
 
--- ── 6. ns.UpdateBottomBar ─────────────────────────────────────────
--- Point d'entrée unique pour rafraîchir les 3 boutons.
-
-ns.UpdateBottomBar = function()
-    if not (ns.bbGold and ns.bbTime and ns.bbChars) then return end
-
-    -- Or personnages (depuis la DB, mise à jour en temps réel par PLAYER_MONEY)
-    local charTotal     = CountCharGold()
-
-    -- Libellé couleur titre + valeur claire (thème actif)
-    local t   = ns.Theme
-    local dim = "|cff" .. t.title  -- libellés = couleur du titre
-    local val = "|cff" .. ns.ColorHex(t.text)
-    ns.bbGold.fs:SetText(dim .. ns.L("TOTAL_GOLD") .. "|r  " .. C_CurrencyInfo.GetCoinTextureString(charTotal))
-    ns.bbTime.fs:SetText(dim .. ns.L("TOTAL_TIME") .. "|r  " .. val
-        .. (ns.FormatTime and ns.FormatTime(CountTotalTime()) or "?") .. "|r")
-    ns.bbChars.fs:SetText(dim .. ns.L("TOTAL_CHARS") .. "|r  " .. val .. CountTotalChars() .. "|r")
+-- Point d'entrée unique pour rafraîchir tous les items
+function ns.UpdateBottomBar()
+    for _, it in ipairs(items) do
+        it.btn.fs:SetText(it.text())
+    end
 end

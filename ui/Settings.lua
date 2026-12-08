@@ -3,7 +3,17 @@ local addonName, ns = ...
 -- ====================================================
 -- UI/SETTINGS — Panneau de paramètres AltViewerLog
 -- Rôle UNIQUE : options PROPRES à AltViewerLog.
+-- Les dépendances injectent les leurs via ns.RegisterSettingsSection(fn) :
+-- fn(card, y) dessine dans une carte dédiée (y relatif au coin
+-- haut-gauche) et retourne le nouveau y. Widgets partagés :
+-- ns.SettingsUI (Header, Checkbox).
 -- ====================================================
+
+ns._settingsSections = ns._settingsSections or {}
+
+function ns.RegisterSettingsSection(fn)
+    ns._settingsSections[#ns._settingsSections + 1] = fn
+end
 
 local MARGIN = 12   -- marge des cartes dans le scrollChild
 local PAD    = 14   -- marge interne des cartes
@@ -38,6 +48,16 @@ local function MakeCheckbox(parent, y, labelText, get, set)
     cb:SetScript("OnClick", function(self) set(self:GetChecked() and true or false) end)
     return y - 28
 end
+
+-- Titre de carte (couleur de titre du thème)
+local function MakeHeader(parent, y, text)
+    local fs = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    fs:SetPoint("TOPLEFT", PAD, y)
+    fs:SetText("|cff" .. ns.Theme.title .. text .. "|r")
+    return y - 30
+end
+
+ns.SettingsUI = { Header = MakeHeader, Checkbox = MakeCheckbox }
 
 -- Bouton de choix (langue / thème) : doré quand actif
 local function MakeChoice(parent, label, active, onClick)
@@ -113,20 +133,11 @@ function ns.ShowSettings()
     local card = MakeCard(sc, y)
     local cy = -PAD
 
-    local sec = card:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-    sec:SetPoint("TOPLEFT", PAD, cy)
-    sec:SetText("|cff" .. t.title .. ns.L("UI_TITLE") .. "|r")
-    cy = cy - 30
+    cy = MakeHeader(card, cy, ns.L("UI_TITLE"))
 
-    cy = MakeCheckbox(card, cy, ns.L("SORT_POP"),
-        function() return Settings().sortByPop or false end,
-        function(v) Settings().sortByPop = v end)
     cy = MakeCheckbox(card, cy, ns.L("CAT_MODE"),
         function() return Settings().useCategoryMode or false end,
         function(v) Settings().useCategoryMode = v end)
-    cy = MakeCheckbox(card, cy, ns.L("BANK_INLINE_MODE"),
-        function() return Settings().bankInline or false end,
-        function(v) Settings().bankInline = v end)
     cy = MakeCheckbox(card, cy, ns.L("DEBUG_MODE"),
         function() return Settings().debugMode == true end,
         function(v) Settings().debugMode = v; ns.ShowSettings() end)
@@ -160,6 +171,18 @@ function ns.ShowSettings()
 
     card:SetHeight(-cy + PAD - 6)
     y = y - card:GetHeight() - 12
+
+    -- Sections des dépendances (absentes si la dépendance est désactivée)
+    for _, sectionFn in ipairs(ns._settingsSections) do
+        local c  = MakeCard(sc, y)
+        local sy = sectionFn(c, -PAD) or -PAD
+        if sy == -PAD then
+            c:Hide()                       -- section vide : pas de carte
+        else
+            c:SetHeight(-sy + PAD)
+            y = y - c:GetHeight() - 12
+        end
+    end
 
     sc:SetHeight(math.abs(y) + 20)
 end
