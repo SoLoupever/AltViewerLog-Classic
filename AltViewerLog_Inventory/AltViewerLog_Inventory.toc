@@ -1,6 +1,6 @@
 ## Interface: 50504, 20506, 11509, 16001
 ## Title: AltViewerLog |cff4da6ffInventaire|r
-## Notes: Vues d'inventaire pour AltViewerLog : personnages, sacs, banque, équipement, recherche.
+## Notes: Vues d'inventaire pour AltViewerLog : sacs, banque, équipement, recherche.
 ## Author: SoLoup_ever
 ## RequiredDeps: AltViewerLog, ViewerLog
 ## Version: 1.0.0
@@ -38,8 +38,6 @@ views\Bags.lua
 views\Categories.lua
 
 ## ── FONCTIONNALITÉS ──────────────────────────────────────────────
-fonctionnalite\RealmToggle.lua
-fonctionnalite\Characters.lua
 fonctionnalite\Bank.lua
 fonctionnalite\Search.lua
 fonctionnalite\Gear.lua
