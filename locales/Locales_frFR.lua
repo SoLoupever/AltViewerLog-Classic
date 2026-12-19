@@ -10,13 +10,10 @@ ns.locales["frFR"] = {
     -- Interface / thèmes
     UI_TITLE         = "ALTVIEWERLOG",
     UI_AUTHOR        = "By Soloup_ever",
-    LANG_NAME_FR     = "Français",
-    LANG_NAME_EN     = "English",
     THEME_NAME_AVL      = "AltViewerLog",
     THEME_NAME_BLIZZARD = "Blizzard",
 
     SETTINGS_TITLE   = "Paramètres et Gestion",
-    LANG_TITLE       = "Langue de l'addon :",
     THEME_TITLE              = "Thème de l'interface :",
     EXPANSION_FILTER_TITLE   = "Affichage des extensions",
     EXPANSION_FILTER_TOOLTIP = "Afficher / masquer les extensions",
@@ -148,20 +145,16 @@ ns.locales["frFR"] = {
 -- ====================================================
 -- FONCTION DE TRADUCTION
 -- ====================================================
--- GetLocale() est immuable pendant une session : on le cache au chargement.
-local _cachedLocale = GetLocale()
-
--- Langue active : réglage de l'addon, sinon langue du client si supportée.
+-- Langue du client, repli enUS (résolue au 1er appel : locales chargées).
+local _lang
 function ns.GetLang()
-    if AltViewerLogDB and AltViewerLogDB.settings and AltViewerLogDB.settings.lang then
-        return AltViewerLogDB.settings.lang
-    elseif ns.locales[_cachedLocale] then
-        return _cachedLocale
+    if not _lang then
+        local loc = GetLocale()
+        _lang = ns.locales[loc] and loc or "enUS"
     end
-    return "frFR"
+    return _lang
 end
 
 function ns.L(key)
-    local tableLangue = ns.locales[ns.GetLang()] or ns.locales["frFR"]
-    return tableLangue[key] or key
+    return ns.locales[ns.GetLang()][key] or ns.locales["enUS"][key] or key
 end

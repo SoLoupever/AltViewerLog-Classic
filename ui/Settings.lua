@@ -95,18 +95,6 @@ local function MakeChoiceRow(parent, y, labelText, choices)
     return y - 34
 end
 
-local function StaticReload()
-    if not StaticPopupDialogs["ALTVIEWER_RELOAD_UI"] then
-        StaticPopupDialogs["ALTVIEWER_RELOAD_UI"] = {
-            text      = ns.L("RELOAD_REQUIRED"),
-            button1   = OKAY, button2 = NO,
-            OnAccept  = ReloadUI,
-            timeout   = 0, whileDead = true, hideOnEscape = true,
-        }
-    end
-    StaticPopup_Show("ALTVIEWER_RELOAD_UI")
-end
-
 -- ── ShowSettings ──────────────────────────────────────────────────
 function ns.ShowSettings()
     ns.currentView       = ns.ShowSettings
@@ -147,17 +135,6 @@ function ns.ShowSettings()
     sep:SetPoint("TOPLEFT",  card, "TOPLEFT",  PAD, cy)
     sep:SetPoint("TOPRIGHT", card, "TOPRIGHT", -PAD, cy)
     cy = cy - 14
-
-    -- Langue : visible uniquement en mode debug
-    if Settings().debugMode == true then
-        local lang = Settings().lang
-        cy = MakeChoiceRow(card, cy, ns.L("LANG_TITLE"), {
-            { label = ns.L("LANG_NAME_FR"), active = (lang == "frFR"),
-              onClick = function() Settings().lang = "frFR"; StaticReload() end },
-            { label = ns.L("LANG_NAME_EN"), active = (lang == "enUS"),
-              onClick = function() Settings().lang = "enUS"; StaticReload() end },
-        })
-    end
 
     local choices = {}
     for _, key in ipairs(ns.THEME_ORDER) do

@@ -8,13 +8,10 @@ ns.locales["enUS"] = {
     -- Interface / themes
     UI_TITLE         = "ALTVIEWERLOG",
     UI_AUTHOR        = "By Soloup_ever",
-    LANG_NAME_FR     = "Français",
-    LANG_NAME_EN     = "English",
     THEME_NAME_AVL      = "AltViewerLog",
     THEME_NAME_BLIZZARD = "Blizzard",
 
     SETTINGS_TITLE   = "Settings and Management",
-    LANG_TITLE       = "Addon Language:",
     THEME_TITLE              = "Interface Theme:",
     EXPANSION_FILTER_TITLE   = "Expansion Display",
     EXPANSION_FILTER_TOOLTIP = "Show / hide expansions",

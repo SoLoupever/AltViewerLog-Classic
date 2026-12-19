@@ -60,11 +60,12 @@ pluginNs.locales["frFR"] = {
 -- ====================================================
 -- FONCTION DE TRADUCTION
 -- ====================================================
+-- Langue du client, repli enUS.
+local active, base
 function pluginNs.L(key)
-    local core = _G.AltViewerLogAPI
-    local lang = (core and AltViewerLogDB and AltViewerLogDB.settings
-                  and AltViewerLogDB.settings.lang)
-                 or GetLocale()
-    local t = pluginNs.locales[lang] or pluginNs.locales["enUS"]
-    return t[key] or ("[REPUT:" .. key .. "]")
+    if not active then
+        base   = pluginNs.locales["enUS"]
+        active = pluginNs.locales[GetLocale()] or base
+    end
+    return active[key] or base[key] or ("[REPUT:" .. key .. "]")
 end
