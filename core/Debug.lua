@@ -15,9 +15,9 @@ local addonName, ns = ...
 
 -- Lecture du flag (DB peut ne pas encore exister au load)
 local function IsDebugOn()
-    return AltViewerLogDB
-        and AltViewerLogDB.settings
-        and AltViewerLogDB.settings.debugMode == true
+    return AltViewerLogClassicDB
+        and AltViewerLogClassicDB.settings
+        and AltViewerLogClassicDB.settings.debugMode == true
 end
 
 -- Point d'entrée unique pour tous les prints de debug.

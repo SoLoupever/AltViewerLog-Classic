@@ -1,0 +1,43 @@
+## Interface: 50504, 20506, 11509, 16001
+## Title: AltViewerLog-Classic |cff4da6ffInventaire|r
+## Notes: Vues d'inventaire pour AltViewerLog : sacs, banque, équipement, recherche.
+## Author: SoLoup_ever
+## RequiredDeps: AltViewerLog-Classic, ViewerLog-Classic
+## Version: 0.9.1
+## IconTexture: Interface\AddOns\AltViewerLog-Classic\Assets\Logo_Alt.blp
+
+## ── NAMESPACE ────────────────────────────────────────────────────
+core\Init.lua
+
+## ── LOCALISATION ─────────────────────────────────────────────────
+locales\Locales_frFR.lua
+locales\Locales_enUS.lua
+locales\Locales_deDE.lua
+locales\Locales_esES.lua
+locales\Locales_esMX.lua
+locales\Locales_itIT.lua
+locales\Locales_koKR.lua
+locales\Locales_ptBR.lua
+locales\Locales_ruRU.lua
+locales\Locales_zhCN.lua
+locales\Locales_zhTW.lua
+
+## ── NOYAU ────────────────────────────────────────────────────────
+core\Pool.lua
+core\FilterCats.lua
+core\Diagnostics.lua
+
+## ── INTERFACE ────────────────────────────────────────────────────
+ui\SidebarButton.lua
+ui\BankWindow.lua
+ui\BottomBar.lua
+ui\Settings.lua
+
+## ── VUES ─────────────────────────────────────────────────────────
+views\Bags.lua
+views\Categories.lua
+
+## ── FONCTIONNALITÉS ──────────────────────────────────────────────
+fonctionnalite\Bank.lua
+fonctionnalite\Search.lua
+fonctionnalite\Gear.lua

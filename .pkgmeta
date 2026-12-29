@@ -1,11 +1,14 @@
-package-as: AltViewerLog
+package-as: AltViewerLog-Classic
 
 move-folders:
-  AltViewerLog/AltViewerLog_Graph: AltViewerLog_Graph
-  AltViewerLog/AltViewerLog_GuildeLog: AltViewerLog_GuildeLog
-  AltViewerLog/AltViewerLog_Professions: AltViewerLog_Professions
-  AltViewerLog/AltViewerLog_Reput: AltViewerLog_Reput
-  AltViewerLog/AltViewerLog_Inventory: AltViewerLog_Inventory
+  AltViewerLog-Classic/AltViewerLog-Classic_Graph: AltViewerLog-Classic_Graph
+  AltViewerLog-Classic/AltViewerLog-Classic_GuildeLog: AltViewerLog-Classic_GuildeLog
+  AltViewerLog-Classic/AltViewerLog-Classic_Professions: AltViewerLog-Classic_Professions
+  AltViewerLog-Classic/AltViewerLog-Classic_Reput: AltViewerLog-Classic_Reput
+  AltViewerLog-Classic/AltViewerLog-Classic_Inventory: AltViewerLog-Classic_Inventory
+  AltViewerLog-Classic/AltViewerLog: AltViewerLog
+  
+  
 
 ignore:
   - .github

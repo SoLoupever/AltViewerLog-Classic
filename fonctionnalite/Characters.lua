@@ -434,8 +434,8 @@ function ns.RefreshCharacterList()
         local order = {}
         for _, ri in ipairs(realmDataList) do table.insert(order, ri.name) end
         order[idx], order[idx + delta] = order[idx + delta], order[idx]
-        AltViewerLogDB.settings = AltViewerLogDB.settings or {}
-        AltViewerLogDB.settings.realmOrder = order
+        AltViewerLogClassicDB.settings = AltViewerLogClassicDB.settings or {}
+        AltViewerLogClassicDB.settings.realmOrder = order
         ns.RefreshCharacterList()
     end
 

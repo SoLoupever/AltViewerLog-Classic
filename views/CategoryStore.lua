@@ -31,9 +31,9 @@ function Cat.Ensure(store)
     return store
 end
 
--- Store hors personnage (AltViewerLogDB : préférences d'interface).
+-- Store hors personnage (AltViewerLogClassicDB : préférences d'interface).
 function Cat.GetStore(scope)
-    local db = AltViewerLogDB
+    local db = AltViewerLogClassicDB
     if scope == "guild" then
         db.guildCatStore = db.guildCatStore or {}
         return Cat.Ensure(db.guildCatStore)

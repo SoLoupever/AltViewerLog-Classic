@@ -81,9 +81,9 @@ end)
 resizeGrip:SetScript("OnMouseUp", function(_, btn)
     if btn ~= "LeftButton" then return end
     mainFrame:StopMovingOrSizing()
-    if AltViewerLogDB and AltViewerLogDB.settings then
-        AltViewerLogDB.settings.frameWidth  = mainFrame:GetWidth()
-        AltViewerLogDB.settings.frameHeight = mainFrame:GetHeight()
+    if AltViewerLogClassicDB and AltViewerLogClassicDB.settings then
+        AltViewerLogClassicDB.settings.frameWidth  = mainFrame:GetWidth()
+        AltViewerLogClassicDB.settings.frameHeight = mainFrame:GetHeight()
     end
     ns.scrollChild:SetWidth(ns.GetContentWidth())
     if ns.currentView and not ns.currentViewIsBank then

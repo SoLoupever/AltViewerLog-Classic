@@ -141,9 +141,9 @@ end
 
 -- ── Settings ────────────────────────────────────────────────────────
 
--- Les paramètres de AltViewerLog restent dans AltViewerLogDB.
+-- Les paramètres de AltViewerLog restent dans AltViewerLogClassicDB.
 function ns.DP_GetSettings()
-    return AltViewerLogDB.settings
+    return AltViewerLogClassicDB.settings
 end
 
 -- ── Diagnostic ───────────────────────────────────────────────────

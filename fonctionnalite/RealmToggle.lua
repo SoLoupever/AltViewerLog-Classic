@@ -4,7 +4,7 @@ local addonName, ns = ...
 -- REALM TOGGLE : Bouton pour replier / déplier un serveur
 --
 -- État sauvegardé dans :
---   AltViewerLogDB.settings.realmCollapsed[realmName] = true/false
+--   AltViewerLogClassicDB.settings.realmCollapsed[realmName] = true/false
 --
 -- true  = serveur replié  (bouton actif / rouge)
 -- false = serveur déplié  (bouton inactif / vert, comportement par défaut)
@@ -12,17 +12,17 @@ local addonName, ns = ...
 
 -- Retourne true si le serveur est replié
 function ns.IsRealmCollapsed(realmName)
-    local s = AltViewerLogDB and AltViewerLogDB.settings
+    local s = AltViewerLogClassicDB and AltViewerLogClassicDB.settings
     if not s or not s.realmCollapsed then return false end
     return s.realmCollapsed[realmName] == true
 end
 
 -- Bascule l'état replié du serveur et rafraîchit la liste
 local function ToggleRealm(realmName)
-    AltViewerLogDB.settings = AltViewerLogDB.settings or {}
-    AltViewerLogDB.settings.realmCollapsed = AltViewerLogDB.settings.realmCollapsed or {}
-    local current = AltViewerLogDB.settings.realmCollapsed[realmName]
-    AltViewerLogDB.settings.realmCollapsed[realmName] = not current
+    AltViewerLogClassicDB.settings = AltViewerLogClassicDB.settings or {}
+    AltViewerLogClassicDB.settings.realmCollapsed = AltViewerLogClassicDB.settings.realmCollapsed or {}
+    local current = AltViewerLogClassicDB.settings.realmCollapsed[realmName]
+    AltViewerLogClassicDB.settings.realmCollapsed[realmName] = not current
     ns.RefreshCharacterList()
 end
 

@@ -14,14 +14,14 @@ eventFrame:SetScript("OnEvent", function(self, event)
     ns.realm, ns.player = ns.DP_GetPlayerIdentity()
 
     if event == "PLAYER_LOGIN" then
-        AltViewerLogDB.settings = AltViewerLogDB.settings or {}
-        AltViewerLogDB.minimap  = AltViewerLogDB.minimap or {}
+        AltViewerLogClassicDB.settings = AltViewerLogClassicDB.settings or {}
+        AltViewerLogClassicDB.minimap  = AltViewerLogClassicDB.minimap or {}
 
         ns.InitMinimap()
         if ns.mainFrame then
             ns.mainFrame:SetSize(
-                AltViewerLogDB.settings.frameWidth  or 900,
-                AltViewerLogDB.settings.frameHeight or 600)
+                AltViewerLogClassicDB.settings.frameWidth  or 900,
+                AltViewerLogClassicDB.settings.frameHeight or 600)
         end
 
         -- Avertissement si ViewerLog n'est pas détecté

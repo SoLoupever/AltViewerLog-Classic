@@ -1,6 +1,6 @@
 local addonName, ns = ...
 
-AltViewerLogDB = AltViewerLogDB or {}
+AltViewerLogClassicDB = AltViewerLogClassicDB or {}
 
 _G.AltViewerLogAPI = ns
 

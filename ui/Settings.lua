@@ -19,8 +19,8 @@ local MARGIN = 12   -- marge des cartes dans le scrollChild
 local PAD    = 14   -- marge interne des cartes
 
 local function Settings()
-    AltViewerLogDB.settings = AltViewerLogDB.settings or {}
-    return AltViewerLogDB.settings
+    AltViewerLogClassicDB.settings = AltViewerLogClassicDB.settings or {}
+    return AltViewerLogClassicDB.settings
 end
 
 -- ── Widgets ───────────────────────────────────────────────────────

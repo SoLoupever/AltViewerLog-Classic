@@ -6,8 +6,8 @@ local addonName, ns = ...
 -- ====================================================
 
 local function Settings()
-    AltViewerLogDB.settings = AltViewerLogDB.settings or {}
-    return AltViewerLogDB.settings
+    AltViewerLogClassicDB.settings = AltViewerLogClassicDB.settings or {}
+    return AltViewerLogClassicDB.settings
 end
 
 ns.RegisterSettingsSection(function(card, y)

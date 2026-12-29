@@ -125,7 +125,7 @@ ns.locales["enUS"] = {
     MINIMAP_CLICK     = "Left-click: Open / Close",
 
     -- /av slash commands
-    SLASH_VLDB_MISSING      = "[AVL] ViewerLogDB not found — is ViewerLog active?",
+    SLASH_VLDB_MISSING      = "[AVL] ViewerLogClassicDB not found — is ViewerLog active?",
     SLASH_META_HEADER       = "AltViewerLog — /av meta dump:",
 
     -- Events (ViewerLog missing warnings)

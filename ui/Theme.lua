@@ -213,8 +213,8 @@ end
 -- ── ApplyTheme ────────────────────────────────────────────────────
 function ns.ApplyTheme(theme)
     local key = Normalize(theme)
-    AltViewerLogDB.settings = AltViewerLogDB.settings or {}
-    AltViewerLogDB.settings.theme = key
+    AltViewerLogClassicDB.settings = AltViewerLogClassicDB.settings or {}
+    AltViewerLogClassicDB.settings.theme = key
 
     local t = THEMES[key]
     ns.Theme = t
@@ -242,6 +242,6 @@ end
 
 -- Thème courant (clé normalisée)
 function ns.GetThemeKey()
-    local s = AltViewerLogDB and AltViewerLogDB.settings
+    local s = AltViewerLogClassicDB and AltViewerLogClassicDB.settings
     return Normalize(s and s.theme)
 end

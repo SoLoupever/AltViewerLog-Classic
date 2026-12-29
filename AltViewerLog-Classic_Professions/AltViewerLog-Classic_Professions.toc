@@ -1,0 +1,30 @@
+## Interface: 50504, 20506, 11509, 16001
+## Title: AltViewerLog-Classic |cff00ff00Professions|r
+## Notes: Suivi des métiers pour AltViewerLog (paliers, rangs, recettes).
+## Author: SoLoup_ever
+## RequiredDeps: AltViewerLog-Classic
+## Version: 0.9.1
+## IconTexture: Interface\AddOns\AltViewerLog-Classic\Assets\Logo_Alt.blp
+
+## ── LOCALISATION ─────────────────────────────────────────────────
+locales\Locales_frFR.lua
+locales\Locales_enUS.lua
+locales\Locales_deDE.lua
+locales\Locales_esES.lua
+locales\Locales_esMX.lua
+locales\Locales_itIT.lua
+locales\Locales_koKR.lua
+locales\Locales_ptBR.lua
+locales\Locales_ruRU.lua
+locales\Locales_zhCN.lua
+locales\Locales_zhTW.lua
+
+## ── DONNÉES ──────────────────────────────────────────────────────
+data\Constants.lua
+
+## ── INTERFACE ────────────────────────────────────────────────────
+ui\RecipesBar.lua
+ui\View.lua
+
+## ── INIT — Chargé en dernier ─────────────────────────────────────
+Init.lua
