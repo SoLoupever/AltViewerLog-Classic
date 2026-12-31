@@ -1,5 +1,0 @@
-## Interface: 50504, 20506, 11509, 16001
-## Title: AltViewerLog (anciens réglages)
-## Notes: Ne pas désactiver : transmet tes données à AltViewerLog-Classic
-## Notes-frFR: Ne pas désactiver : transmet tes données à AltViewerLog-Classic
-## SavedVariables: AltViewerLogDB
